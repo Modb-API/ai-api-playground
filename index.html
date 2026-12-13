@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>API 请求组装台 · API request playground | ModbAPI</title>
+    <meta
+      name="description"
+      content="将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。"
+    />
+    <link
+      rel="canonical"
+      href="https://modb-api.github.io/ai-api-playground/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="API 请求组装台" />
+    <meta
+      property="og:description"
+      content="将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。"
+    />
+    <meta
+      property="og:url"
+      content="https://modb-api.github.io/ai-api-playground/"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="API request playground" />
+    <meta
+      name="twitter:description"
+      content="将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "API 请求组装台",
+        "alternateName": "API request playground",
+        "description": "将多轮对话转为 Chat Completions 或 Responses 请求，检查角色、顺序和流式设置。",
+        "url": "https://modb-api.github.io/ai-api-playground/",
+        "inLanguage": "zh-CN",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="https://modb-api.github.io/ai-model-guide/"
+          ><b>M</b> ModbAPI　/　工具 14</a
+        ><a href="https://github.com/Modb-API/ai-api-playground">GitHub ↗</a>
+      </nav>
+      <header>
+        <small>API REQUEST PLAYGROUND</small>
+        <h1>API 请求组装台</h1>
+        <p>
+          将多轮对话转为 Chat Completions 或 Responses
+          请求，检查角色、顺序和流式设置。
+        </p>
+      </header>
+      <section>
+        <form>
+          <label
+            >接口<select>
+              <option>Chat Completions</option>
+              <option>Responses</option>
+            </select></label
+          ><label
+            >模型 ID<textarea rows="2" maxlength="20000" required>
+gpt-6.3-astra</textarea></label
+          ><label
+            >系统要求（可空）<textarea rows="2" maxlength="20000" required>
+先给结论。</textarea></label
+          ><label
+            >每行 role: 内容<textarea rows="4" maxlength="20000" required>
+user: 什么是索引？
+assistant: 用来加快查找的数据结构。
+user: 举一个生活中的例子。</textarea></label
+          ><label
+            >流式输出<select>
+              <option>关闭</option>
+              <option>开启</option>
+            </select></label
+          >
+          <div class="actions"><button type="reset">恢复示例</button></div>
+        </form>
+        <aside>
+          <div class="actions">
+            <small>结果预览</small><button id="copy">复制结果</button>
+          </div>
+          <h2 id="headline" aria-live="polite"></h2>
+          <pre id="output"></pre>
+          <p id="tip"></p>
+          <span id="status" role="status"></span>
+        </aside>
+      </section>
+      <article>
+        <div>
+          <h2>用示例核对结果</h2>
+          <p>
+            默认对话包含三条消息。切换到 Responses 后，三条消息进入
+            input，系统要求单独进入 instructions。
+          </p>
+        </div>
+        <div>
+          <h2>使用要点</h2>
+          <p>
+            每行只拆分第一个冒号，正文可包含 URL。末行必须是
+            user；不要把系统要求写进聊天记录。生成的 JSON
+            可复制到自己的开发环境。
+          </p>
+        </div>
+      </article>
+      <h2>配套工具与教程</h2>
+      <div class="links">
+        <a href="https://modb-api.github.io/ai-model-guide/">模型指南 ↗</a
+        ><a
+          href="https://modb-api.github.io/ai-model-guide/guide-gpt-protocols.html"
+          >GPT 兼容接口：Chat Completions 与 Responses 怎么迁移？ ↗</a
+        ><a href="https://modb-api.github.io/ai-model-guide/gpt-6.2-sol.html"
+          >gpt-6.2-sol ↗</a
+        ><a href="https://modb-api.github.io/ai-model-guide/gpt-6.3-astra.html"
+          >gpt-6.3-astra ↗</a
+        ><a href="https://modb-api.github.io/llm-sse-viewer/"
+          >SSE 流式响应解析器 · LLM Stream Viewer ↗</a
+        ><a href="https://modb-api.github.io/ai-api-code-generator/"
+          >多语言 API 代码生成器 ↗</a
+        >
+      </div>
+      <footer>
+        <span>仅生成示例，外部执行 API 请求可能计费。</span
+        ><a
+          href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-api-playground&amp;utm_content=tool"
+          >在 ModbAPI 核对模型和定价 ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
